@@ -40,6 +40,18 @@ To review or run the schema module by module, execute the files in `modules/` in
 
 After loading the schema, run `tests/verify_schema.sql`: it should report `table_count = 11`, `PASS: exactly 11 base tables found`, and `OK` for all 11 table names. Run `tests/describe_tables.sql` to see every column and constraint.
 
-## Status
+## Phase 3: triggers, procedures and transactions
 
-This repository currently contains the database schema and sample data (Phase 2). Views, complex queries, triggers, stored procedures/functions, indexes and transaction examples are to be added next.
+After the schema and seed data, run these:
+
+| File | Contents |
+| --- | --- |
+| `sql/05_triggers.sql` | 4 triggers: trip overlap, ticket checks, payment before confirmation |
+| `sql/06_functions_procedures.sql` | Refund function; booking and cancellation procedures |
+| `sql/07_transactions.sql` | COMMIT/ROLLBACK, SAVEPOINT and locking examples (run statement by statement) |
+| `tests/test_phase3.sql` | Tests for triggers and procedures (run with `mysql --force`, then reload the data) |
+
+Refund policy: 100% if cancelled 24 hours or more before departure, 50% if later, nothing after departure.
+A trip cancelled by the operator is refunded in full.
+
+Views, complex queries and indexes are to be added next.
