@@ -14,4 +14,4 @@ CREATE TABLE Payment (
   CONSTRAINT fk_payment_booking
     FOREIGN KEY (Booking_ID) REFERENCES Booking (Booking_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);

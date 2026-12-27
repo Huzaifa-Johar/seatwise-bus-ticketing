@@ -13,4 +13,4 @@ CREATE TABLE Cancellation (
   CONSTRAINT fk_cancellation_ticket
     FOREIGN KEY (Ticket_ID) REFERENCES Ticket (Ticket_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);

@@ -13,4 +13,4 @@ CREATE TABLE Driver (
   CONSTRAINT fk_driver_operator
     FOREIGN KEY (Operator_ID) REFERENCES Bus_Operator (Operator_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);

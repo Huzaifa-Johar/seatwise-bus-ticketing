@@ -8,4 +8,4 @@ CREATE TABLE Bus_Operator (
   Address       VARCHAR(255)  NULL,
   PRIMARY KEY (Operator_ID),
   CONSTRAINT uq_operator_email UNIQUE (Email)
-) ENGINE = InnoDB;
+);

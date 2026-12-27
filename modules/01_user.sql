@@ -9,4 +9,4 @@ CREATE TABLE `User` (
   Role          ENUM('Passenger', 'Admin') NOT NULL DEFAULT 'Passenger',
   PRIMARY KEY (User_ID),
   CONSTRAINT uq_user_email UNIQUE (Email)
-) ENGINE = InnoDB;
+);

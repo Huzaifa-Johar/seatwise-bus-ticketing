@@ -11,4 +11,4 @@ CREATE TABLE Booking (
   CONSTRAINT fk_booking_user
     FOREIGN KEY (User_ID) REFERENCES `User` (User_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);

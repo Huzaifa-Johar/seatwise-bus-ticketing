@@ -8,4 +8,4 @@ CREATE TABLE Route (
   PRIMARY KEY (Route_ID),
   CONSTRAINT chk_route_distance CHECK (Distance_KM > 0),
   CONSTRAINT chk_route_diff CHECK (Source <> Destination)
-) ENGINE = InnoDB;
+);

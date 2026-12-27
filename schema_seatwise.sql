@@ -13,7 +13,7 @@ CREATE TABLE `User` (
   Role          ENUM('Passenger', 'Admin') NOT NULL DEFAULT 'Passenger',
   PRIMARY KEY (User_ID),
   CONSTRAINT uq_user_email UNIQUE (Email)
-) ENGINE = InnoDB;
+);
 
 CREATE TABLE Bus_Operator (
   Operator_ID   INT           NOT NULL AUTO_INCREMENT,
@@ -23,7 +23,7 @@ CREATE TABLE Bus_Operator (
   Address       VARCHAR(255)  NULL,
   PRIMARY KEY (Operator_ID),
   CONSTRAINT uq_operator_email UNIQUE (Email)
-) ENGINE = InnoDB;
+);
 
 CREATE TABLE Driver (
   Driver_ID      INT          NOT NULL AUTO_INCREMENT,
@@ -38,7 +38,7 @@ CREATE TABLE Driver (
   CONSTRAINT fk_driver_operator
     FOREIGN KEY (Operator_ID) REFERENCES Bus_Operator (Operator_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);
 
 CREATE TABLE Bus (
   Bus_ID          INT          NOT NULL AUTO_INCREMENT,
@@ -53,7 +53,7 @@ CREATE TABLE Bus (
   CONSTRAINT fk_bus_operator
     FOREIGN KEY (Operator_ID) REFERENCES Bus_Operator (Operator_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);
 
 CREATE TABLE Route (
   Route_ID    INT           NOT NULL AUTO_INCREMENT,
@@ -63,7 +63,7 @@ CREATE TABLE Route (
   PRIMARY KEY (Route_ID),
   CONSTRAINT chk_route_distance CHECK (Distance_KM > 0),
   CONSTRAINT chk_route_diff CHECK (Source <> Destination)
-) ENGINE = InnoDB;
+);
 
 CREATE TABLE Seat (
   Seat_ID     INT          NOT NULL AUTO_INCREMENT,
@@ -75,7 +75,7 @@ CREATE TABLE Seat (
   CONSTRAINT fk_seat_bus
     FOREIGN KEY (Bus_ID) REFERENCES Bus (Bus_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);
 
 CREATE TABLE Trip (
   Trip_ID        INT           NOT NULL AUTO_INCREMENT,
@@ -98,7 +98,7 @@ CREATE TABLE Trip (
   CONSTRAINT fk_trip_driver
     FOREIGN KEY (Driver_ID) REFERENCES Driver (Driver_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);
 
 CREATE TABLE Booking (
   Booking_ID     INT           NOT NULL AUTO_INCREMENT,
@@ -111,7 +111,7 @@ CREATE TABLE Booking (
   CONSTRAINT fk_booking_user
     FOREIGN KEY (User_ID) REFERENCES `User` (User_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);
 
 CREATE TABLE Payment (
   Payment_ID            INT           NOT NULL AUTO_INCREMENT,
@@ -127,7 +127,7 @@ CREATE TABLE Payment (
   CONSTRAINT fk_payment_booking
     FOREIGN KEY (Booking_ID) REFERENCES Booking (Booking_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);
 
 CREATE TABLE Ticket (
   Ticket_ID      INT           NOT NULL AUTO_INCREMENT,
@@ -149,7 +149,7 @@ CREATE TABLE Ticket (
   CONSTRAINT fk_ticket_seat
     FOREIGN KEY (Seat_ID) REFERENCES Seat (Seat_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);
 
 CREATE TABLE Cancellation (
   Cancellation_ID   INT           NOT NULL AUTO_INCREMENT,
@@ -164,4 +164,4 @@ CREATE TABLE Cancellation (
   CONSTRAINT fk_cancellation_ticket
     FOREIGN KEY (Ticket_ID) REFERENCES Ticket (Ticket_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);

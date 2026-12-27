@@ -21,4 +21,4 @@ CREATE TABLE Trip (
   CONSTRAINT fk_trip_driver
     FOREIGN KEY (Driver_ID) REFERENCES Driver (Driver_ID)
     ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+);
