@@ -8,8 +8,10 @@ CREATE TABLE Ticket (
   Passenger_Name VARCHAR(100)  NOT NULL,
   Ticket_Price   DECIMAL(10,2) NOT NULL,
   Ticket_Status  ENUM('Active', 'Cancelled') NOT NULL DEFAULT 'Active',
+  Active_Seat_ID INT GENERATED ALWAYS AS
+    (IF(Ticket_Status = 'Active', Seat_ID, NULL)) VIRTUAL,
   PRIMARY KEY (Ticket_ID),
-  CONSTRAINT uq_ticket_trip_seat UNIQUE (Trip_ID, Seat_ID),
+  CONSTRAINT uq_ticket_trip_seat UNIQUE (Trip_ID, Active_Seat_ID),
   CONSTRAINT chk_ticket_price CHECK (Ticket_Price >= 0),
   CONSTRAINT fk_ticket_booking
     FOREIGN KEY (Booking_ID) REFERENCES Booking (Booking_ID)
